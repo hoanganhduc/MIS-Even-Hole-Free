@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/d8fad7b08336341d7aee6a2b2a26c899b954bf4a">Source</a></nav>
 <main>
 <p class="badges"><span class="badge">Lemma</span> <span class="badge lean">Lean</span></p>
 <h1>Lemma 6.12</h1>
@@ -21,7 +21,7 @@
 </ol>
 </div>
 <p class="actions"><a href="../../../lean/index.html#m225">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=26">PDF page 26</a></p>
-<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 2515–2523 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/paper/paper.tex#L2515-L2523">54fdef6a58f8</a>. sha256 of these lines: <code>9f502247d858f78a811ee82de85ff8acf0e837269b446dbad013f1eaaf43d975</code></p><pre><code>\begin{lemma}\label{lem:route-loss}
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 2515–2523 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/d8fad7b08336341d7aee6a2b2a26c899b954bf4a/paper/paper.tex#L2515-L2523">d8fad7b08336</a>. sha256 of these lines: <code>9f502247d858f78a811ee82de85ff8acf0e837269b446dbad013f1eaaf43d975</code></p><pre><code>\begin{lemma}\label{lem:route-loss}
 Under the hypotheses of \cref{lem:route-naming}, let $P,P&#x27;$ be $xy$-paths in $W$ containing no neighbor of $z$ and related by an elementary change.
 If no initial segment of a $z$-arm $F$ on $P$ is a $z$-arm on $P&#x27;$, then the following hold.
 \begin{enumerate}[(a)]
@@ -31,7 +31,7 @@ If no initial segment of a $z$-arm $F$ on $P$ is a $z$-arm on $P&#x27;$, then th
 \end{enumerate}
 \end{lemma}</code></pre></details>
 <h2>Lean</h2>
-<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/EHFPaper.Statement.routeLoss.html">EHFPaper.Statement.routeLoss</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m225">Passage 225</a></li></ul>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/EHFPaper.Statement.routeLoss.html">EHFPaper.Statement.routeLoss</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52497638871, commit d8fad7b08336</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m225">Passage 225</a></li></ul>
 <h2>Proof</h2>
 <div class="proof"><p>We prove the three parts in order, using <a href="../lem~3a~route-first/index.html">Lemma 6.11</a> and the absence of loaded pyramid corners. Suppose that no initial segment of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span> is a <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>-arm</span> on <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P&#x27;</annotation></semantics></math></span>.</span></p>
 <ol type="a">
@@ -47,7 +47,7 @@ If no initial segment of a $z$-arm $F$ on $P$ is a $z$-arm on $P&#x27;$, then th
 <li><p>The same lemma gives the required <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">xz</annotation></semantics></math></span>-path.</span></p></li>
 </ol>
 </div>
-<details class="tex-source"><summary>TeX source of the proof</summary><p class="facts">paper/paper.tex, lines 2526–2565 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/paper/paper.tex#L2526-L2565">54fdef6a58f8</a>. sha256 of these lines: <code>d3f79a9d2f303676152aa8aef4449169cb810f4330532150a51a722d97f638c3</code></p><pre><code>\begin{proof}
+<details class="tex-source"><summary>TeX source of the proof</summary><p class="facts">paper/paper.tex, lines 2526–2565 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/d8fad7b08336341d7aee6a2b2a26c899b954bf4a/paper/paper.tex#L2526-L2565">d8fad7b08336</a>. sha256 of these lines: <code>d3f79a9d2f303676152aa8aef4449169cb810f4330532150a51a722d97f638c3</code></p><pre><code>\begin{proof}
 We prove the three parts in order, using \cref{lem:route-first} and the absence of loaded pyramid corners.
 Suppose that no initial segment of $F$ is a $z$-arm on $P&#x27;$.
 \begin{enumerate}[(a)]
@@ -90,6 +90,6 @@ The path from $a$ through $z$ and $F$ to $w$ now satisfies the hypotheses of \cr
 <h2>References</h2>
 <p class="note">Taken from the <code>\ref</code> commands of the statement and proof; not checked.</p><ul><li><a href="../lem~3a~route-naming/index.html">Lemma 6.2</a></li><li><a href="../lem~3a~route-first/index.html">Lemma 6.11</a></li><li><a href="../lem~3a~route-lost/index.html">Lemma 6.7</a></li></ul>
 </main>
-<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/d8fad7b08336341d7aee6a2b2a26c899b954bf4a">https://github.com/hoanganhduc/MIS-Even-Hole-Free at d8fad7b08336</a>. Built 2026-12-29 10:24 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
 </body>
 </html>

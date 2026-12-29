@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Theorem 1.1 · Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="badges"><span class="badge">Theorem</span> <span class="badge lean">Lean</span></p>
+<h1>Theorem 1.1</h1>
+<p class="facts">Section 1, Introduction · page 1</p>
+<div class="statement"><p><span class="nodecor"><span class="smallcaps">Maximum Independent Set</span></span> can be solved in polynomial time on even-hole-free graphs. More precisely, there is an algorithm that, for every <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>-vertex</span> even-hole-free graph, finds a maximum independent set in time polynomial in <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>.</span></p>
+</div>
+<p class="actions"><a href="../../../lean/index.html#m9">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=1">PDF page 1</a></p>
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 277–280 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/paper/paper.tex#L277-L280">54fdef6a58f8</a>. sha256 of these lines: <code>53aada4e176146ff856612a53760b088556d5124ba6e7a8c8a6356e150002c9a</code></p><pre><code>\begin{theorem}\label{thm:main}
+\mis{} can be solved in polynomial time on even-hole-free graphs.
+More precisely, there is an algorithm that, for every $n$-vertex even-hole-free graph, finds a maximum independent set in time polynomial in $n$.
+\end{theorem}</code></pre></details>
+<h2>Lean</h2>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/EHFPaper.CostStatement.opsPolynomialTime.html">EHFPaper.CostStatement.opsPolynomialTime</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m10">Passage 10</a></li><li class="lean-card"><a class="card-name" href="../../../lean/decl/EHFPaper.CostStatement.polynomialTime.html">EHFPaper.CostStatement.polynomialTime</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m11">Passage 11</a></li><li class="lean-card"><a class="card-name" href="../../../lean/decl/EHFPaper.Statement.mainTheorem.html">EHFPaper.Statement.mainTheorem</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m12">Passage 12</a></li><li class="lean-card"><a class="card-name" href="../../../lean/decl/MainResults.theorem_1_1.html">MainResults.theorem_1_1</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Comparator: accepted</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul><a href="../../../lean/index.html#m9">Passage 9</a></li></ul>
+<h2>Proof</h2>
+<div class="proof"><p>To prove the theorem, we combine <a href="../prop~3a~correct/index.html">Proposition 4.13</a> with the bounds of this section. By <a href="../prop~3a~correct/index.html">Proposition 4.13</a>, the final set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is a maximum independent set of <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">G_0</annotation></semantics></math></span>.</span></p>
+<p>If <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math></span>,</span> the algorithm stops immediately.</p>
+<p>For <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math></span>,</span> there are at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span> deletions and one final test for the absence of edges.</p>
+<p>Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>3</mn><mi>K</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=3K+1</annotation></semantics></math></span> and <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K\ge1</annotation></semantics></math></span>,</span> the bounds for all three steps are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mrow><mn>2</mn><mi>L</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2(n+1)^{2L})</annotation></semantics></math></span> per iteration.</p>
+<p>Therefore, the algorithm runs in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mrow><mn>2</mn><mi>L</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^3(n+1)^{2L})</annotation></semantics></math></span> time, which is polynomial in the number of vertices of <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">G_0</annotation></semantics></math></span>.</span></p>
+</div>
+<details class="tex-source"><summary>TeX source of the proof</summary><p class="facts">paper/paper.tex, lines 1919–1945 at commit <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/paper/paper.tex#L1919-L1945">54fdef6a58f8</a>. sha256 of these lines: <code>29437776519e18ca5018c07d1af2f9f822c461dd2a0711d13203946730f9e58d</code></p><pre><code>\begin{proof}
+To prove the theorem, we combine \cref{prop:correct} with the bounds of this section.
+By \cref{prop:correct}, the final set $S$ is a maximum independent set of $G_0$.
+
+% lax begin EHFPaper.CostStatement.emptyInput
+If $n=0$, the algorithm stops immediately.
+% lax end
+% lax begin EHFPaper.CostStatement.mainTheorem
+% lax begin EHFPaper.CostStatement.opsMainTheorem
+% lax begin MainResults.running_time
+% lax begin EHFPaper.CostStatement.deletionCount
+% lax begin EHFPaper.CostStatement.loopDecomposition
+For $n\ge1$, there are at most $n-1$ deletions and one final test for the absence of edges.
+% lax end
+% lax end
+% lax begin EHFPaper.CostStatement.iteration
+% lax begin EHFPaper.CostStatement.stepsDominated
+% lax begin EHFPaper.Statement.kPositive
+Since $L=3K+1$ and $K\ge1$, the bounds for all three steps are $O(n^2(n+1)^{2L})$ per iteration.
+% lax end
+% lax end
+% lax end
+Therefore, the algorithm runs in $O(n^3(n+1)^{2L})$ time, which is polynomial in the number of vertices of $G_0$.
+% lax end
+% lax end
+% lax end
+\end{proof}</code></pre></details>
+<h2>References</h2>
+<p class="note">Taken from the <code>\ref</code> commands of the statement and proof; not checked.</p><ul><li><a href="../prop~3a~correct/index.html">Proposition 4.13</a></li></ul>
+</main>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

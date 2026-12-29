@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.pathHole · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.pathHole</code></h1>
+<p class="facts">Module <code>Statements.PaperSec6</code></p>
+<p>paper.tex 2059-2060: for every <code>xy</code>-path <code>P</code> in <code>W</code>, the set <code>V(P) ∪ {a}</code> induces a hole
+<code>C(P)</code>, and <code>P</code> has odd length.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 2059-2060: for every `xy`-path `P` in `W`, the set `V(P) ∪ {a}` induces a hole</span></span>
+<span class="line"><span class="sh4">`C(P)`, and `P` has odd length. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> pathHole</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (H : Finset V) (a x y z : V),</span></span>
+<span class="line"><span class="sh3">    NamingHyp G H a → IsNeighborOrdering G H a x y z →</span></span>
+<span class="line"><span class="sh3">      ∀ P : Route G (routeW H a z) x y,</span></span>
+<span class="line"><span class="sh3">        IsHole G H (</span><span class="sh1">fun</span><span class="sh3"> i => </span><span class="sh1">if</span><span class="sh3"> i = </span><span class="sh5">0</span><span class="sh1"> then</span><span class="sh3"> a </span><span class="sh1">else</span><span class="sh3"> P.p (i - </span><span class="sh5">1</span><span class="sh3">)) (P.n + </span><span class="sh5">2</span><span class="sh3">) ∧ Odd P.n</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperSec6.lean#L388-L395">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m211">Passage 211</a>, page 21 (paper.tex, lines 2058–2061)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

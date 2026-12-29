@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.freshBound · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.freshBound</code></h1>
+<p class="facts">Module <code>Statements.PaperStatements</code></p>
+<p>paper.tex 496, 961, 1558: during the procedure on a hub-free even-hole-free <code>H = G[U]</code>,
+whenever the first pair <code>(C,T)</code> needs a new set (<code>C ∩ T = ∅</code>), <code>α_H(N_H(C)) ≤ 2K+1</code>; every
+component <code>C</code> in the list has <code>α_H(N_H(C)) ≤ L</code>; and no vertex of <code>N_H(C)</code> lies in a component
+of the list (all of them have been deleted).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 496, 961, 1558: during the procedure on a hub-free even-hole-free `H = G[U]`,</span></span>
+<span class="line"><span class="sh4">whenever the first pair `(C,T)` needs a new set (`C ∩ T = ∅`), `α_H(N_H(C)) ≤ 2K+1`; every</span></span>
+<span class="line"><span class="sh4">component `C` in the list has `α_H(N_H(C)) ≤ L`; and no vertex of `N_H(C)` lies in a component</span></span>
+<span class="line"><span class="sh4">of the list (all of them have been deleted). -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> freshBound</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj],</span></span>
+<span class="line"><span class="sh3">    EvenHoleFree G → ∀ U : Finset V, HubFree G U →</span></span>
+<span class="line"><span class="sh3">      ∀ q, QueueReachable G U q →</span></span>
+<span class="line"><span class="sh3">        (∀ C T rest, q = (C, T) :: rest → C ∩ T = ∅ → alpha G (rim G U C) ≤ </span><span class="sh5">2</span><span class="sh3"> * paperK + </span><span class="sh5">1</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">        (∀ e ∈ q, alpha G (rim G U e.</span><span class="sh5">1</span><span class="sh3">) ≤ paperL) ∧</span></span>
+<span class="line"><span class="sh3">        ∀ e ∈ q, ∀ e' ∈ q, Disjoint (rim G U e.</span><span class="sh5">1</span><span class="sh3">) e'.</span><span class="sh5">1</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperStatements.lean#L774-L784">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m38">Passage 38</a>, page 4 (paper.tex, lines 495–497)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

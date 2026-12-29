@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.maxWeightSpec · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.maxWeightSpec</code></h1>
+<p class="facts">Module <code>Statements.PaperIntroFacts</code></p>
+<p>paper.tex 249 (weighted problem): for weights <code>w</code> in a linearly ordered additive commutative
+monoid, the weight of a set is the sum of its weights, some independent subset of <code>S</code> weighs
+<code>maxWeight G w S</code>, none weighs more, and an independent subset of <code>S</code> weighs <code>maxWeight G w S</code>
+exactly when no independent subset of <code>S</code> weighs more. Reading choice: <code>M : Type</code> (a <code>Prop</code>
+cannot quantify over universes); ℕ, ℤ, ℚ and ℝ are in <code>Type</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 249 (weighted problem): for weights `w` in a linearly ordered additive commutative</span></span>
+<span class="line"><span class="sh4">monoid, the weight of a set is the sum of its weights, some independent subset of `S` weighs</span></span>
+<span class="line"><span class="sh4">`maxWeight G w S`, none weighs more, and an independent subset of `S` weighs `maxWeight G w S`</span></span>
+<span class="line"><span class="sh4">exactly when no independent subset of `S` weighs more. Reading choice: `M : Type` (a `Prop`</span></span>
+<span class="line"><span class="sh4">cannot quantify over universes); ℕ, ℤ, ℚ and ℝ are in `Type`. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> maxWeightSpec</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (M : </span><span class="sh1">Type</span><span class="sh3">) [AddCommMonoid M] [LinearOrder M] (S : Finset V) (w : V → M),</span></span>
+<span class="line"><span class="sh3">      (∀ I : Finset V, weightOf w I = ∑ x ∈ I, w x) ∧</span></span>
+<span class="line"><span class="sh3">      (∃ I, I ⊆ S ∧ Independent G I ∧ weightOf w I = maxWeight G w S) ∧</span></span>
+<span class="line"><span class="sh3">      (∀ I, I ⊆ S → Independent G I → weightOf w I ≤ maxWeight G w S) ∧</span></span>
+<span class="line"><span class="sh3">      ∀ I, I ⊆ S → Independent G I →</span></span>
+<span class="line"><span class="sh3">        (weightOf w I = maxWeight G w S ↔</span></span>
+<span class="line"><span class="sh3">          ∀ I', I' ⊆ S → Independent G I' → weightOf w I' ≤ weightOf w I)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperIntroFacts.lean#L41-L54">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m5">Passage 5</a>, page 1 (paper.tex, lines 247–251)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

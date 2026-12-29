@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.minimumComparisons · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.minimumComparisons</code></h1>
+<p class="facts">Module <code>Statements.CostStatements</code></p>
+<p>paper.tex 1819-1820, aggregate form: for every complete choice <code>s</code>, its union passes the
+test of Eq. (3) exactly when it is a balanced separator in the sense of <code>IsBalancedSeparator</code>;
+and in every run of the search for a balanced separator (function 35), the number of calls of
+the lexicographic comparison (function 31) by the candidate function 34 is at most the number
+of passing complete choices. (The recursive calls of function 31, the events
+<code>Ev.call 31 31</code>, are not counted.) The per-event content (which candidate each comparison
+follows, the least union so far, exactly <code>p - 1</code> comparisons for <code>p ≥ 1</code> passing choices) is
+<code>candidateMinimumInvariant</code> (<code>CostCountB</code>). All graphs, all <code>J</code> and all lists <code>Bl</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1819-1820, aggregate form: for every complete choice `s`, its union passes the</span></span>
+<span class="line"><span class="sh4">test of Eq. (3) exactly when it is a balanced separator in the sense of `IsBalancedSeparator`;</span></span>
+<span class="line"><span class="sh4">and in every run of the search for a balanced separator (function 35), the number of calls of</span></span>
+<span class="line"><span class="sh4">the lexicographic comparison (function 31) by the candidate function 34 is at most the number</span></span>
+<span class="line"><span class="sh4">of passing complete choices. (The recursive calls of function 31, the events</span></span>
+<span class="line"><span class="sh4">`Ev.call 31 31`, are not counted.) The per-event content (which candidate each comparison</span></span>
+<span class="line"><span class="sh4">follows, the least union so far, exactly `p - 1` comparisons for `p ≥ 1` passing choices) is</span></span>
+<span class="line"><span class="sh4">`candidateMinimumInvariant` (`CostCountB`). All graphs, all `J` and all lists `Bl`. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> minimumComparisons</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (J : Finset V) (Bl : List V),</span></span>
+<span class="line"><span class="sh3">    (∀ s : List (List V),</span></span>
+<span class="line"><span class="sh3">      s ∈ selsL (minU (List.replicate paperK ()) (famL (oracleOf G) (sortSet J)))</span></span>
+<span class="line"><span class="sh3">        (famL (oracleOf G) (sortSet J)) [] →</span></span>
+<span class="line"><span class="sh3">      (passQ (oracleOf G) (sortSet J) Bl ((sortSet J).filter (unionQ (oracleOf G) s))</span></span>
+<span class="line"><span class="sh3">          (List.replicate (paperK + </span><span class="sh5">1</span><span class="sh3">) ()) = </span><span class="sh5">true</span><span class="sh3"> ↔</span></span>
+<span class="line"><span class="sh3">        IsBalancedSeparator G J Bl.toFinset</span></span>
+<span class="line"><span class="sh3">          ((sortSet J).filter (unionQ (oracleOf G) s)).toFinset)) ∧</span></span>
+<span class="line"><span class="sh3">    ∀ (v : Val V (Fintype.card V)) (k : ℕ) (tr : List Ev),</span></span>
+<span class="line"><span class="sh3">      RunT G </span><span class="sh5">35</span><span class="sh3"> [encL (sortSet J), encL Bl] v k tr →</span></span>
+<span class="line"><span class="sh3">        cnt (Ev.call </span><span class="sh5">34</span><span class="sh5"> 31</span><span class="sh3">) tr ≤</span></span>
+<span class="line"><span class="sh3">          ((selsL (minU (List.replicate paperK ()) (famL (oracleOf G) (sortSet J)))</span></span>
+<span class="line"><span class="sh3">            (famL (oracleOf G) (sortSet J)) []).filter</span></span>
+<span class="line"><span class="sh3">            (</span><span class="sh1">fun</span><span class="sh3"> s => passQ (oracleOf G) (sortSet J) Bl</span></span>
+<span class="line"><span class="sh3">              ((sortSet J).filter (unionQ (oracleOf G) s))</span></span>
+<span class="line"><span class="sh3">              (List.replicate (paperK + </span><span class="sh5">1</span><span class="sh3">) ()))).length</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostStatements.lean#L596-L621">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m166">Passage 166</a>, page 18 (paper.tex, lines 1818–1821)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

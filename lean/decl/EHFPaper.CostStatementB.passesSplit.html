@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatementB.passesSplit · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatementB.passesSplit</code></h1>
+<p class="facts">Module <code>Statements.CostTabProps</code></p>
+<p>paper.tex 1836 and 1899-1910, the total of function 290 split as in the text: under the
+table hypothesis and <code>n ≥ 1</code>, function 290 returns a flag that is <code>true</code> exactly when
+<code>tableAnswer G U ord A</code> holds, and its steps are at most <code>n = |V|</code> (an upper bound on the number
+of forest edges) times the per-edge terms of <code>edgeFirstPass</code>, plus <code>n</code> times the per-child term
+of <code>edgeSecondPass</code>, plus <code>c n^2 (n+1)^L</code> for everything else: the forest and the roots, the
+initialization of the families, locating the families and tables of the vertices, the
+comparison of the choices at all entries, and the test at the roots (paper.tex 1908).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1836 and 1899-1910, the total of function 290 split as in the text: under the</span></span>
+<span class="line"><span class="sh4">table hypothesis and `n ≥ 1`, function 290 returns a flag that is `true` exactly when</span></span>
+<span class="line"><span class="sh4">`tableAnswer G U ord A` holds, and its steps are at most `n = |V|` (an upper bound on the number</span></span>
+<span class="line"><span class="sh4">of forest edges) times the per-edge terms of `edgeFirstPass`, plus `n` times the per-child term</span></span>
+<span class="line"><span class="sh4">of `edgeSecondPass`, plus `c n^2 (n+1)^L` for everything else: the forest and the roots, the</span></span>
+<span class="line"><span class="sh4">initialization of the families, locating the families and tables of the vertices, the</span></span>
+<span class="line"><span class="sh4">comparison of the choices at all entries, and the test at the roots (paper.tex 1908). -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> passesSplit</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∃ c : ℕ, ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (U A : Finset V) (ord : List V), ord.Nodup → ord.toFinset = U →</span></span>
+<span class="line"><span class="sh3">    (∀ v, v ∈ U → alpha G (boundarySet G U ord v) ≤ paperL) → </span><span class="sh5">1</span><span class="sh3"> ≤ Fintype.card V →</span></span>
+<span class="line"><span class="sh3">      ∃ (b : Bool) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">        Eval (Fintype.card V) (oracleOf G) prog</span></span>
+<span class="line"><span class="sh3">          (argsEnv [encL (sortSet U), encL (sortSet A), encL ord]) tablesBody (Val.bool b) k ∧</span></span>
+<span class="line"><span class="sh3">        (b = </span><span class="sh5">true</span><span class="sh3"> ↔ tableAnswer G U ord A) ∧</span></span>
+<span class="line"><span class="sh3">        k ≤ Fintype.card V * (</span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL *</span></span>
+<span class="line"><span class="sh3">              (c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) * ((Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL + </span><span class="sh5">1</span><span class="sh3">)) +</span></span>
+<span class="line"><span class="sh3">              (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL * (c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">))) +</span></span>
+<span class="line"><span class="sh3">            Fintype.card V * (</span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL *</span></span>
+<span class="line"><span class="sh3">              (c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) * ((Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL + </span><span class="sh5">1</span><span class="sh3">) +</span></span>
+<span class="line"><span class="sh3">                c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">))) +</span></span>
+<span class="line"><span class="sh3">            c * Fintype.card V ^ </span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostTabProps.lean#L232-L253">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m170">Passage 170</a>, page 18 (paper.tex, lines 1835–1837)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

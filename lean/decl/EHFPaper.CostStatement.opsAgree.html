@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.opsAgree · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.opsAgree</code></h1>
+<p class="facts">Module <code>Statements.CostOps</code></p>
+<p>paper.tex 1725-1729: the operation count is a count of the same runs. The charge per
+construct of <code>EvalO</code> is the formal model of the paper&#x27;s operations (adjacency test, comparison
+of two vertices, addition or comparison of integers between 0 and <code>n</code>, move to the next member
+of a list, read or write of one vertex or integer); reading: a value is a word or a reference
+to a shared immutable cell, and its read or write is the paper&#x27;s read or write of one vertex or
+integer. For every program, environment and expression: a run of <code>Eval</code> with value <code>v</code> and <code>c</code>
+steps exists exactly when a run of <code>EvalO</code> with the same value and steps exists, and value,
+steps and operation count of <code>EvalO</code> are unique.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1725-1729: the operation count is a count of the same runs. The charge per</span></span>
+<span class="line"><span class="sh4">construct of `EvalO` is the formal model of the paper's operations (adjacency test, comparison</span></span>
+<span class="line"><span class="sh4">of two vertices, addition or comparison of integers between 0 and `n`, move to the next member</span></span>
+<span class="line"><span class="sh4">of a list, read or write of one vertex or integer); reading: a value is a word or a reference</span></span>
+<span class="line"><span class="sh4">to a shared immutable cell, and its read or write is the paper's read or write of one vertex or</span></span>
+<span class="line"><span class="sh4">integer. For every program, environment and expression: a run of `Eval` with value `v` and `c`</span></span>
+<span class="line"><span class="sh4">steps exists exactly when a run of `EvalO` with the same value and steps exists, and value,</span></span>
+<span class="line"><span class="sh4">steps and operation count of `EvalO` are unique. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> opsAgree</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {ι : </span><span class="sh1">Type</span><span class="sh3">} (n : ℕ) (o : Oracle ι) (P : Prog) (ρ : Env ι n) (e : Expr) (v : Val ι n) (c : ℕ),</span></span>
+<span class="line"><span class="sh3">    (Eval n o P ρ e v c ↔ ∃ d, EvalO n o P ρ e v c d) ∧</span></span>
+<span class="line"><span class="sh3">    ∀ (d : ℕ) (v' : Val ι n) (c' d' : ℕ), EvalO n o P ρ e v c d → EvalO n o P ρ e v' c' d' →</span></span>
+<span class="line"><span class="sh3">      v' = v ∧ c' = c ∧ d' = d</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostOps.lean#L273-L285">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m132">Passage 132</a>, page 18 (paper.tex, lines 1721–1731)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

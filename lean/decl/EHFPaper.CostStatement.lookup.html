@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.lookup · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.lookup</code></h1>
+<p class="facts">Module <code>Statements.CostStatements</code></p>
+<p>paper.tex 1877-1886: a search for a list <code>P</code> in a table (function 291) compares <code>P</code> with
+the lists of the rows; with lists of at most <code>n</code> vertices it takes at most <code>c (n+1) (rows+1)</code>
+steps and returns <code>some</code> of the entry of the first row whose list equals <code>P</code>, or <code>none</code> if no
+row has the list <code>P</code> (encoded by <code>encEntry</code>). This is list equality; it
+is set equality for lists in the fixed order without repetition, which the rows of the tables
+are (<code>CostStatementB.tableInvariant</code>). With at most <code>(n+1)^L</code> rows and <code>n ≥ 1</code> this is the
+bound <code>O(n (n+1)^L)</code> of the text. All graphs.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1877-1886: a search for a list `P` in a table (function 291) compares `P` with</span></span>
+<span class="line"><span class="sh4">the lists of the rows; with lists of at most `n` vertices it takes at most `c (n+1) (rows+1)`</span></span>
+<span class="line"><span class="sh4">steps and returns `some` of the entry of the first row whose list equals `P`, or `none` if no</span></span>
+<span class="line"><span class="sh4">row has the list `P` (encoded by `encEntry`). This is list equality; it</span></span>
+<span class="line"><span class="sh4">is set equality for lists in the fixed order without repetition, which the rows of the tables</span></span>
+<span class="line"><span class="sh4">are (`CostStatementB.tableInvariant`). With at most `(n+1)^L` rows and `n ≥ 1` this is the</span></span>
+<span class="line"><span class="sh4">bound `O(n (n+1)^L)` of the text. All graphs. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> lookup</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∃ c : ℕ, ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (P : List V) (rows : List (List V × Fin (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) × Bool)),</span></span>
+<span class="line"><span class="sh3">    P.length ≤ Fintype.card V → (∀ row, row ∈ rows → row.</span><span class="sh5">1</span><span class="sh3">.length ≤ Fintype.card V) → ∃ k,</span></span>
+<span class="line"><span class="sh3">      Run G (prog </span><span class="sh5">291</span><span class="sh3">) [encL P, encRows rows]</span></span>
+<span class="line"><span class="sh3">        (encEntry ((rows.find? (</span><span class="sh1">fun</span><span class="sh3"> row => decide (row.</span><span class="sh5">1</span><span class="sh3"> = P))).map (</span><span class="sh1">fun</span><span class="sh3"> row => row.</span><span class="sh5">2</span><span class="sh3">))) k ∧</span></span>
+<span class="line"><span class="sh3">      k ≤ c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) * (rows.length + </span><span class="sh5">1</span><span class="sh3">)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostStatements.lean#L187-L200">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m182">Passage 182</a>, page 19 (paper.tex, lines 1875–1890)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

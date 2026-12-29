@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MainResults.theorem_1_1 · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>MainResults.theorem_1_1</code></h1>
+<p class="facts">Module <code>MainResults</code></p>
+<p>Theorem 1.1 (<code>thm:main</code>), paper/paper.tex, lines 277-280.
+&quot;Maximum Independent Set can be solved in polynomial time on even-hole-free graphs. More
+precisely, there is an algorithm that, for every <code>n</code>-vertex even-hole-free graph, finds a
+maximum independent set in time polynomial in <code>n</code>.&quot;<br><code>RootGoal.PGoal</code> (Specification/GoalContract.lean) asks for one total function on bitstrings,
+computed by a finite machine of Mathlib&#x27;s finite-stack Turing machine model in time polynomial in
+the length of the input, whose output on the adjacency-matrix encoding of every even-hole-free
+graph is the characteristic vector of a maximum independent set. The encoding of an <code>n</code>-vertex
+graph has <code>n + 1 + n^2</code> bits.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- Theorem 1.1 (`thm:main`), paper/paper.tex, lines 277-280.</span></span>
+<span class="line"><span class="sh4">"Maximum Independent Set can be solved in polynomial time on even-hole-free graphs. More</span></span>
+<span class="line"><span class="sh4">precisely, there is an algorithm that, for every `n`-vertex even-hole-free graph, finds a</span></span>
+<span class="line"><span class="sh4">maximum independent set in time polynomial in `n`."</span></span>
+<span class="line"></span>
+<span class="line"><span class="sh4">`RootGoal.PGoal` (Specification/GoalContract.lean) asks for one total function on bitstrings,</span></span>
+<span class="line"><span class="sh4">computed by a finite machine of Mathlib's finite-stack Turing machine model in time polynomial in</span></span>
+<span class="line"><span class="sh4">the length of the input, whose output on the adjacency-matrix encoding of every even-hole-free</span></span>
+<span class="line"><span class="sh4">graph is the characteristic vector of a maximum independent set. The encoding of an `n`-vertex</span></span>
+<span class="line"><span class="sh4">graph has `n + 1 + n^2` bits. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> theorem_1_1</span><span class="sh3"> : _root_.RootGoal.PGoal :=</span></span>
+<span class="line"><span class="sh3">  EHFStack.ordered_mis_pgoal</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/MainResults.lean#L14-L25">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Comparator: accepted</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m9">Passage 9</a>, page 1 (paper.tex, lines 273–284)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

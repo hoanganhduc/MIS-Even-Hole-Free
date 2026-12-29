@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.routeSeparated · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.routeSeparated</code></h1>
+<p class="facts">Module <code>Statements.PaperSec6</code></p>
+<p>lem:route-separated, paper.tex 2274-2278: on a hole <code>c</code> of an even-hole-free graph, two
+connected sets off the hole, each attached only through one vertex to the two ends of one edge,
+at distinct edges, are disjoint and anticomplete, and no connected set off and anticomplete to
+the hole touches both. The edge <code>k</code> of the hole joins <code>c k</code> and <code>c ((k+1) % n)</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- lem:route-separated, paper.tex 2274-2278: on a hole `c` of an even-hole-free graph, two</span></span>
+<span class="line"><span class="sh4">connected sets off the hole, each attached only through one vertex to the two ends of one edge,</span></span>
+<span class="line"><span class="sh4">at distinct edges, are disjoint and anticomplete, and no connected set off and anticomplete to</span></span>
+<span class="line"><span class="sh4">the hole touches both. The edge `k` of the hole joins `c k` and `c ((k+1) % n)`. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> routeSeparated</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (J : Finset V) (c : ℕ → V) (n : ℕ) (F₁ F₂ : Finset V) (w₁ w₂ : V) (k₁ k₂ : ℕ),</span></span>
+<span class="line"><span class="sh3">    EvenHoleFreeOn G J → IsHole G J c n →</span></span>
+<span class="line"><span class="sh3">    F₁ ⊆ J → F₂ ⊆ J → Joined G F₁ → Joined G F₂ →</span></span>
+<span class="line"><span class="sh3">    (∀ i &#x3C; n, c i ∉ F₁) → (∀ i &#x3C; n, c i ∉ F₂) →</span></span>
+<span class="line"><span class="sh3">    w₁ ∈ F₁ → w₂ ∈ F₂ → k₁ &#x3C; n → k₂ &#x3C; n →</span></span>
+<span class="line"><span class="sh3">    (∀ u ∈ F₁, ∀ i &#x3C; n, G.Adj u (c i) ↔ u = w₁ ∧ (i = k₁ ∨ i = (k₁ + </span><span class="sh5">1</span><span class="sh3">) % n)) →</span></span>
+<span class="line"><span class="sh3">    (∀ u ∈ F₂, ∀ i &#x3C; n, G.Adj u (c i) ↔ u = w₂ ∧ (i = k₂ ∨ i = (k₂ + </span><span class="sh5">1</span><span class="sh3">) % n)) →</span></span>
+<span class="line"><span class="sh3">    k₁ ≠ k₂ →</span></span>
+<span class="line"><span class="sh3">      Far G F₁ F₂ ∧</span></span>
+<span class="line"><span class="sh3">      ∀ S, S ⊆ J → Joined G S → (∀ i &#x3C; n, c i ∉ S ∧ ∀ u ∈ S, ¬ G.Adj u (c i)) →</span></span>
+<span class="line"><span class="sh3">        ¬ (Touch G S F₁ ∧ Touch G S F₂)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperSec6.lean#L436-L452">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m218">Passage 218</a>, page 23 (paper.tex, lines 2273–2279)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

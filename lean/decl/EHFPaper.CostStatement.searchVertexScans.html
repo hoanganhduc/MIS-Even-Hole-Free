@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.searchVertexScans · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.searchVertexScans</code></h1>
+<p class="facts">Module <code>Statements.CostCountB</code></p>
+<p>paper.tex 1749-1751: in every run of function 6 on <code>S</code> (fixed order), <code>x</code>, <code>r</code>, the scans of
+the search, read from the events with data (calls of function 2 by function 3 with candidate
+list <code>p.1</code> and vertex <code>p.2</code>), process distinct vertices, exactly those of <code>U(x,r)</code>, at most
+<code>|S| ≤ n</code> of them, and make one adjacency test per candidate, each candidate list having at
+most <code>|S|</code> distinct vertices of <code>S</code>; first the exterior list <code>E</code> is tested against <code>r</code>. All
+graphs. Unlike paper.tex 850 and 1749-1751, which compute all components of <code>G - N[x]</code> and then
+test which meet <code>N(r)</code>, function 6 makes one search started from all members of <code>E</code> adjacent to
+<code>r</code>, so it scans only the vertices of <code>U(x,r)</code>; the set and the <code>O(n^2)</code> bound are the same.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1749-1751: in every run of function 6 on `S` (fixed order), `x`, `r`, the scans of</span></span>
+<span class="line"><span class="sh4">the search, read from the events with data (calls of function 2 by function 3 with candidate</span></span>
+<span class="line"><span class="sh4">list `p.1` and vertex `p.2`), process distinct vertices, exactly those of `U(x,r)`, at most</span></span>
+<span class="line"><span class="sh4">`|S| ≤ n` of them, and make one adjacency test per candidate, each candidate list having at</span></span>
+<span class="line"><span class="sh4">most `|S|` distinct vertices of `S`; first the exterior list `E` is tested against `r`. All</span></span>
+<span class="line"><span class="sh4">graphs. Unlike paper.tex 850 and 1749-1751, which compute all components of `G - N[x]` and then</span></span>
+<span class="line"><span class="sh4">test which meet `N(r)`, function 6 makes one search started from all members of `E` adjacent to</span></span>
+<span class="line"><span class="sh4">`r`, so it scans only the vertices of `U(x,r)`; the set and the `O(n^2)` bound are the same. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> searchVertexScans</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (S : Finset V) (x r : V) (v : Val V (Fintype.card V)) (k : ℕ) (tr : List Ev),</span></span>
+<span class="line"><span class="sh3">    RunT G </span><span class="sh5">6</span><span class="sh3"> [encL (sortSet S), Val.vtx x, Val.vtx r] v k tr →</span></span>
+<span class="line"><span class="sh3">    ∃ (T : List (EvD V (Fintype.card V))) (E : List V) (scans : List (List V × V)),</span></span>
+<span class="line"><span class="sh3">      RunD G </span><span class="sh5">6</span><span class="sh3"> [encL (sortSet S), Val.vtx x, Val.vtx r] v k T ∧ T.map EvD.erase = tr ∧</span></span>
+<span class="line"><span class="sh3">      T.filter (</span><span class="sh1">fun</span><span class="sh3"> e => isScan e.erase) = scans.map scanCall ∧</span></span>
+<span class="line"><span class="sh3">      T.filter (</span><span class="sh1">fun</span><span class="sh3"> e => isTest e.erase) =</span></span>
+<span class="line"><span class="sh3">        testsOf r E ++ scans.flatMap (</span><span class="sh1">fun</span><span class="sh3"> p => testsOf p.</span><span class="sh5">2</span><span class="sh3"> p.</span><span class="sh5">1</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">      (scans.map Prod.snd).Nodup ∧</span></span>
+<span class="line"><span class="sh3">      (∀ u, u ∈ scans.map Prod.snd ↔ u ∈ unionIn G S x r) ∧</span></span>
+<span class="line"><span class="sh3">      scans.length ≤ S.card ∧ S.card ≤ Fintype.card V ∧</span></span>
+<span class="line"><span class="sh3">      (∀ w, w ∈ E ↔ w ∈ S ∧ w ≠ x ∧ ¬ G.Adj x w) ∧ E.Sublist (sortSet S) ∧</span></span>
+<span class="line"><span class="sh3">      ∀ p, p ∈ scans → p.</span><span class="sh5">1</span><span class="sh3">.Sublist (sortSet S) ∧ p.</span><span class="sh5">1</span><span class="sh3">.length ≤ S.card</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostCountB.lean#L1267-L1288">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m141">Passage 141</a>, page 18 (paper.tex, lines 1747–1753)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

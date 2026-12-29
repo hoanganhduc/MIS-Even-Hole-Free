@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatementB.secondPassSearchesPerChild · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatementB.secondPassSearchesPerChild</code></h1>
+<p class="facts">Module <code>Statements.CostTabPropsB</code></p>
+<p>paper.tex 1899, second pass, per edge of the forest: for an ordering <code>ord</code> of <code>U</code> without
+repetitions with <code>α(B_v) ≤ L</code> for every <code>v ∈ U</code>, at every node <code>nd = (v, D_v, children)</code> of the forest,
+for the run of function 219 of <code>secondPassSearches</code> (the rows of the table at <code>v</code>), every run of it
+with the arguments of the invocations (<code>EvalA</code>) has the events of that run; every search in a table
+in it (call of function 291 by function 217) is made by the invocation of function 217 for a child
+<code>u</code> of <code>v</code> and searches <code>P_u(E)</code>, for <code>P</code> obtained at <code>v</code> and <code>E = ∅</code> or <code>{v}</code>, in the rows of <code>u</code>
+(the table of <code>u</code> among the tables of the later vertices); for every child <code>u</code> these lookups
+(<code>childLookups u</code>) number exactly the stored sets at <code>v</code> plus those not containing <code>v</code> (the pairs
+<code>(P, E)</code> with <code>E ⊆ {v} \ P</code>), so at most <code>2 (n+1)^L</code>; summed over the children they give all calls
+of function 291 by function 217 in the run.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1899, second pass, per edge of the forest: for an ordering `ord` of `U` without</span></span>
+<span class="line"><span class="sh4">repetitions with `α(B_v) ≤ L` for every `v ∈ U`, at every node `nd = (v, D_v, children)` of the forest,</span></span>
+<span class="line"><span class="sh4">for the run of function 219 of `secondPassSearches` (the rows of the table at `v`), every run of it</span></span>
+<span class="line"><span class="sh4">with the arguments of the invocations (`EvalA`) has the events of that run; every search in a table</span></span>
+<span class="line"><span class="sh4">in it (call of function 291 by function 217) is made by the invocation of function 217 for a child</span></span>
+<span class="line"><span class="sh4">`u` of `v` and searches `P_u(E)`, for `P` obtained at `v` and `E = ∅` or `{v}`, in the rows of `u`</span></span>
+<span class="line"><span class="sh4">(the table of `u` among the tables of the later vertices); for every child `u` these lookups</span></span>
+<span class="line"><span class="sh4">(`childLookups u`) number exactly the stored sets at `v` plus those not containing `v` (the pairs</span></span>
+<span class="line"><span class="sh4">`(P, E)` with `E ⊆ {v} \ P`), so at most `2 (n+1)^L`; summed over the children they give all calls</span></span>
+<span class="line"><span class="sh4">of function 291 by function 217 in the run. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> secondPassSearchesPerChild</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (U A : Finset V) (ord : List V), ord.Nodup → ord.toFinset = U →</span></span>
+<span class="line"><span class="sh3">    (∀ v, v ∈ U → alpha G (boundarySet G U ord v) ≤ paperL) →</span></span>
+<span class="line"><span class="sh3">    ∀ (npre t : List (V × List V × List V)) (nd : V × List V × List V),</span></span>
+<span class="line"><span class="sh3">      tF G U ord = npre ++ nd :: t → ∃ (k : ℕ) (tr : List Ev),</span></span>
+<span class="line"><span class="sh3">        EvalT (Fintype.card V) (oracleOf G) prog </span><span class="sh5">219</span><span class="sh3"> (argsEnv (rowsArgs G U A ord t nd))</span></span>
+<span class="line"><span class="sh3">          rowsForBody (encRowsN (assocL (oracleOf G) nd.</span><span class="sh5">1</span><span class="sh3"> [] (tVT G U A ord))) k tr ∧</span></span>
+<span class="line"><span class="sh3">        (∃ trA : List (EvA V (Fintype.card V)),</span></span>
+<span class="line"><span class="sh3">          EvalA (Fintype.card V) (oracleOf G) prog </span><span class="sh5">219</span><span class="sh3"> (rowsArgs G U A ord t nd)</span></span>
+<span class="line"><span class="sh3">            (argsEnv (rowsArgs G U A ord t nd)) rowsForBody</span></span>
+<span class="line"><span class="sh3">            (encRowsN (assocL (oracleOf G) nd.</span><span class="sh5">1</span><span class="sh3"> [] (tVT G U A ord))) k trA) ∧</span></span>
+<span class="line"><span class="sh3">        ∀ (r : Val V (Fintype.card V)) (k' : ℕ) (trA : List (EvA V (Fintype.card V))),</span></span>
+<span class="line"><span class="sh3">          EvalA (Fintype.card V) (oracleOf G) prog </span><span class="sh5">219</span><span class="sh3"> (rowsArgs G U A ord t nd)</span></span>
+<span class="line"><span class="sh3">            (argsEnv (rowsArgs G U A ord t nd)) rowsForBody r k' trA →</span></span>
+<span class="line"><span class="sh3">          trA.map EvA.ev = tr ∧</span></span>
+<span class="line"><span class="sh3">          (∀ x, x ∈ trA → x.ev = Ev.call </span><span class="sh5">217</span><span class="sh5"> 291</span><span class="sh3"> → ∃ u, u ∈ children G ord nd.</span><span class="sh5">1</span><span class="sh3"> ∧</span></span>
+<span class="line"><span class="sh3">            firstKid x.inv = some u ∧ ∃ P, Obtained G U ord nd.</span><span class="sh5">1</span><span class="sh3"> P ∧ ∃ E : Finset V,</span></span>
+<span class="line"><span class="sh3">              (E = ∅ ∨ E = {nd.</span><span class="sh5">1</span><span class="sh3">}) ∧</span></span>
+<span class="line"><span class="sh3">              x.callArgs = [encL (sortSet (projection G U ord u P E)),</span></span>
+<span class="line"><span class="sh3">                encRowsN (assocL (oracleOf G) u []</span></span>
+<span class="line"><span class="sh3">                  (backwardL (oracleOf G) (tF G U ord) (tT G U ord) (sortSet A) t))]) ∧</span></span>
+<span class="line"><span class="sh3">          (∀ u, u ∈ children G ord nd.</span><span class="sh5">1</span><span class="sh3"> →</span></span>
+<span class="line"><span class="sh3">            childLookups u trA = (assocL (oracleOf G) nd.</span><span class="sh5">1</span><span class="sh3"> [] (tT G U ord)).length +</span></span>
+<span class="line"><span class="sh3">              ((assocL (oracleOf G) nd.</span><span class="sh5">1</span><span class="sh3"> [] (tT G U ord)).filter (</span><span class="sh1">fun</span><span class="sh3"> K => nd.</span><span class="sh5">1</span><span class="sh3"> ∉ K)).length ∧</span></span>
+<span class="line"><span class="sh3">            childLookups u trA ≤ </span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL) ∧</span></span>
+<span class="line"><span class="sh3">          ∑ u ∈ children G ord nd.</span><span class="sh5">1</span><span class="sh3">, childLookups u trA = cnt (Ev.call </span><span class="sh5">217</span><span class="sh5"> 291</span><span class="sh3">) tr</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostTabPropsB.lean#L212-L248">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m191">Passage 191</a>, page 19 (paper.tex, lines 1898–1900)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatementB.generationComparisons · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatementB.generationComparisons</code></h1>
+<p class="facts">Module <code>Statements.CostTabPropsB</code></p>
+<p>paper.tex 1883-1886 and 3642, each search of the generation procedure: for an ordering <code>ord</code> of
+<code>U</code> without repetitions with <code>α(B_v) ≤ L</code> for every <code>v ∈ U</code>, for every edge <code>v u</code> of the forest, in the
+run of function 213 of <code>firstPassSearches</code> with the events <code>tr</code> (it returns the family of <code>u</code> and
+makes at most <code>2 (n+1)^L</code> searches): for every event &quot;function 212 calls function 16&quot; in <code>tr</code>, with
+the events <code>pre</code> before it, <code>SubRun</code> finds at the position <code>pre</code> a membership search (a run of
+function 16 called by function 212) whose events come right after that event; every search found by
+<code>SubRun</code> at a position <code>pre</code> has its call event right after <code>pre</code> in <code>tr</code> and its events right after
+that call event; it is a search for <code>P_u(∅)</code>, or for <code>P_u({v})</code> when <code>v ∉ P</code>, where <code>P</code> is obtained
+at <code>v</code> and stored after <code>Ks1</code>, in the current accumulator <code>acc</code> (the family generated from <code>Ks1</code>,
+plus <code>P_u(∅)</code> for <code>P_u({v})</code>), which holds pairwise different sets obtained at <code>u</code>; the search calls
+the comparison function 15 at most <code>|acc|</code> times and <code>|acc| ≤ (n+1)^L</code>. Conversely each of these
+searches takes place.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1883-1886 and 3642, each search of the generation procedure: for an ordering `ord` of</span></span>
+<span class="line"><span class="sh4">`U` without repetitions with `α(B_v) ≤ L` for every `v ∈ U`, for every edge `v u` of the forest, in the</span></span>
+<span class="line"><span class="sh4">run of function 213 of `firstPassSearches` with the events `tr` (it returns the family of `u` and</span></span>
+<span class="line"><span class="sh4">makes at most `2 (n+1)^L` searches): for every event "function 212 calls function 16" in `tr`, with</span></span>
+<span class="line"><span class="sh4">the events `pre` before it, `SubRun` finds at the position `pre` a membership search (a run of</span></span>
+<span class="line"><span class="sh4">function 16 called by function 212) whose events come right after that event; every search found by</span></span>
+<span class="line"><span class="sh4">`SubRun` at a position `pre` has its call event right after `pre` in `tr` and its events right after</span></span>
+<span class="line"><span class="sh4">that call event; it is a search for `P_u(∅)`, or for `P_u({v})` when `v ∉ P`, where `P` is obtained</span></span>
+<span class="line"><span class="sh4">at `v` and stored after `Ks1`, in the current accumulator `acc` (the family generated from `Ks1`,</span></span>
+<span class="line"><span class="sh4">plus `P_u(∅)` for `P_u({v})`), which holds pairwise different sets obtained at `u`; the search calls</span></span>
+<span class="line"><span class="sh4">the comparison function 15 at most `|acc|` times and `|acc| ≤ (n+1)^L`. Conversely each of these</span></span>
+<span class="line"><span class="sh4">searches takes place. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> generationComparisons</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (U : Finset V) (ord : List V), ord.Nodup → ord.toFinset = U →</span></span>
+<span class="line"><span class="sh3">    (∀ v, v ∈ U → alpha G (boundarySet G U ord v) ≤ paperL) →</span></span>
+<span class="line"><span class="sh3">    ∀ v, v ∈ U → ∀ u, u ∈ children G ord v → ∃ (Ks : List (List V)) (k : ℕ) (tr : List Ev),</span></span>
+<span class="line"><span class="sh3">      EvalT (Fintype.card V) (oracleOf G) prog </span><span class="sh5">213</span><span class="sh3"> (argsEnv (genArgs G U ord v u)) genKidBody</span></span>
+<span class="line"><span class="sh3">        (encLL Ks) k tr ∧</span></span>
+<span class="line"><span class="sh3">      (∀ K, K ∈ Ks ↔ ∃ P, Obtained G U ord u P ∧ K = sortSet P) ∧</span></span>
+<span class="line"><span class="sh3">      cnt (Ev.call </span><span class="sh5">212</span><span class="sh5"> 16</span><span class="sh3">) tr ≤ </span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL ∧</span></span>
+<span class="line"><span class="sh3">      (∀ pre post : List Ev, tr = pre ++ Ev.call </span><span class="sh5">212</span><span class="sh5"> 16</span><span class="sh3"> :: post →</span></span>
+<span class="line"><span class="sh3">        ∃ (vs : List (Val V (Fintype.card V))) (w : Val V (Fintype.card V)) (k' : ℕ)</span></span>
+<span class="line"><span class="sh3">          (tr' post' : List Ev),</span></span>
+<span class="line"><span class="sh3">          SubRun (Fintype.card V) (oracleOf G) prog </span><span class="sh5">212</span><span class="sh5"> 16</span><span class="sh3"> vs w k' tr' </span><span class="sh5">213</span></span>
+<span class="line"><span class="sh3">            (argsEnv (genArgs G U ord v u)) genKidBody pre ∧ post = tr' ++ post') ∧</span></span>
+<span class="line"><span class="sh3">      (∀ (vs : List (Val V (Fintype.card V))) (w : Val V (Fintype.card V)) (k' : ℕ)</span></span>
+<span class="line"><span class="sh3">          (tr' pre : List Ev),</span></span>
+<span class="line"><span class="sh3">        SubRun (Fintype.card V) (oracleOf G) prog </span><span class="sh5">212</span><span class="sh5"> 16</span><span class="sh3"> vs w k' tr' </span><span class="sh5">213</span></span>
+<span class="line"><span class="sh3">          (argsEnv (genArgs G U ord v u)) genKidBody pre →</span></span>
+<span class="line"><span class="sh3">        (∃ post, tr = pre ++ Ev.call </span><span class="sh5">212</span><span class="sh5"> 16</span><span class="sh3"> :: (tr' ++ post)) ∧</span></span>
+<span class="line"><span class="sh3">        ∃ (cand : List V) (acc Ks1 rest : List (List V)) (P : Finset V),</span></span>
+<span class="line"><span class="sh3">          vs = [encL cand, encLL acc] ∧</span></span>
+<span class="line"><span class="sh3">          assocL (oracleOf G) v [] (tT G U ord) = Ks1 ++ sortSet P :: rest ∧</span></span>
+<span class="line"><span class="sh3">          Obtained G U ord v P ∧</span></span>
+<span class="line"><span class="sh3">          ((cand = sortSet (projection G U ord u P ∅) ∧</span></span>
+<span class="line"><span class="sh3">              acc = genKidL (oracleOf G) (sortSet (subtreeSet G ord u)) v Ks1 []) ∨</span></span>
+<span class="line"><span class="sh3">            (v ∉ P ∧ cand = sortSet (projection G U ord u P {v}) ∧</span></span>
+<span class="line"><span class="sh3">              acc = insQ (oracleOf G)</span></span>
+<span class="line"><span class="sh3">                (genKidL (oracleOf G) (sortSet (subtreeSet G ord u)) v Ks1 [])</span></span>
+<span class="line"><span class="sh3">                (sortSet (projection G U ord u P ∅)))) ∧</span></span>
+<span class="line"><span class="sh3">          acc.Nodup ∧ (∀ K', K' ∈ acc → ∃ P', Obtained G U ord u P' ∧ K' = sortSet P') ∧</span></span>
+<span class="line"><span class="sh3">          cnt (Ev.call </span><span class="sh5">16</span><span class="sh5"> 15</span><span class="sh3">) tr' ≤ acc.length ∧ acc.length ≤ (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL) ∧</span></span>
+<span class="line"><span class="sh3">      ∀ (Ks1 rest : List (List V)) (P : Finset V),</span></span>
+<span class="line"><span class="sh3">        assocL (oracleOf G) v [] (tT G U ord) = Ks1 ++ sortSet P :: rest →</span></span>
+<span class="line"><span class="sh3">        (∃ (w : Val V (Fintype.card V)) (k' : ℕ) (tr' pre : List Ev),</span></span>
+<span class="line"><span class="sh3">          SubRun (Fintype.card V) (oracleOf G) prog </span><span class="sh5">212</span><span class="sh5"> 16</span></span>
+<span class="line"><span class="sh3">            [encL (sortSet (projection G U ord u P ∅)),</span></span>
+<span class="line"><span class="sh3">              encLL (genKidL (oracleOf G) (sortSet (subtreeSet G ord u)) v Ks1 [])] w k' tr' </span><span class="sh5">213</span></span>
+<span class="line"><span class="sh3">            (argsEnv (genArgs G U ord v u)) genKidBody pre) ∧</span></span>
+<span class="line"><span class="sh3">        (v ∉ P → ∃ (w : Val V (Fintype.card V)) (k' : ℕ) (tr' pre : List Ev),</span></span>
+<span class="line"><span class="sh3">          SubRun (Fintype.card V) (oracleOf G) prog </span><span class="sh5">212</span><span class="sh5"> 16</span></span>
+<span class="line"><span class="sh3">            [encL (sortSet (projection G U ord u P {v})),</span></span>
+<span class="line"><span class="sh3">              encLL (insQ (oracleOf G)</span></span>
+<span class="line"><span class="sh3">                (genKidL (oracleOf G) (sortSet (subtreeSet G ord u)) v Ks1 [])</span></span>
+<span class="line"><span class="sh3">                (sortSet (projection G U ord u P ∅)))] w k' tr' </span><span class="sh5">213</span></span>
+<span class="line"><span class="sh3">            (argsEnv (genArgs G U ord v u)) genKidBody pre)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostTabPropsB.lean#L154-L210">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m185">Passage 185</a>, page 19 (paper.tex, lines 1880–1888)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

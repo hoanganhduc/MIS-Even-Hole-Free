@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.fixedOrder · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.fixedOrder</code></h1>
+<p class="facts">Module <code>Statements.CostStatements</code></p>
+<p>paper.tex 1725: the lists of the program. <code>sortSet S</code> lists the set <code>S</code> in the fixed order,
+without repetition. The sets passed between the procedures are such lists: every run of the
+union computation (function 6), of the construction of <code>C(J)</code> (function 19) and of the search
+for a balanced separator (function 35) on such lists returns such lists (the union; every member
+of the family; the separator), and the main loop passes the remaining vertex set as such a list
+(<code>LoopTrace</code>, <code>loopDecomposition</code>, <code>iteration</code>). Internal lists in another order: function 21
+returns each component as a list without repetition in the reverse of the order in which its
+search scans the vertices (its start vertex last; for a single edge on the input list <code>[u, w]</code>
+the component list is <code>[w, u]</code>), and the forest lists the children of a vertex and the roots in
+the order in which these searches find them. The lists of function 21 are used by the test of
+Eq. (3) (function 28), which is correct and has its bound for lists <code>Jl</code>, <code>Bl</code>, <code>Zl</code> in any
+order, <code>Jl</code> without repetition (last part below); by the ordering procedure (functions 305 and
+307), which puts each list in the fixed order with function 303 before passing it on
+(<code>EHFPaper.Lang.roundRecompute</code>); and by the forest construction (functions 202 and 204), which
+uses only the last member of each list, the first vertex of its component in the ordering.
+<code>componentListsUse</code> (<code>CostCountB</code>) states the last two uses for every run; the table passes need
+only the members of the lists of children (<code>ForestOf</code>). All graphs.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1725: the lists of the program. `sortSet S` lists the set `S` in the fixed order,</span></span>
+<span class="line"><span class="sh4">without repetition. The sets passed between the procedures are such lists: every run of the</span></span>
+<span class="line"><span class="sh4">union computation (function 6), of the construction of `C(J)` (function 19) and of the search</span></span>
+<span class="line"><span class="sh4">for a balanced separator (function 35) on such lists returns such lists (the union; every member</span></span>
+<span class="line"><span class="sh4">of the family; the separator), and the main loop passes the remaining vertex set as such a list</span></span>
+<span class="line"><span class="sh4">(`LoopTrace`, `loopDecomposition`, `iteration`). Internal lists in another order: function 21</span></span>
+<span class="line"><span class="sh4">returns each component as a list without repetition in the reverse of the order in which its</span></span>
+<span class="line"><span class="sh4">search scans the vertices (its start vertex last; for a single edge on the input list `[u, w]`</span></span>
+<span class="line"><span class="sh4">the component list is `[w, u]`), and the forest lists the children of a vertex and the roots in</span></span>
+<span class="line"><span class="sh4">the order in which these searches find them. The lists of function 21 are used by the test of</span></span>
+<span class="line"><span class="sh4">Eq. (3) (function 28), which is correct and has its bound for lists `Jl`, `Bl`, `Zl` in any</span></span>
+<span class="line"><span class="sh4">order, `Jl` without repetition (last part below); by the ordering procedure (functions 305 and</span></span>
+<span class="line"><span class="sh4">307), which puts each list in the fixed order with function 303 before passing it on</span></span>
+<span class="line"><span class="sh4">(`EHFPaper.Lang.roundRecompute`); and by the forest construction (functions 202 and 204), which</span></span>
+<span class="line"><span class="sh4">uses only the last member of each list, the first vertex of its component in the ordering.</span></span>
+<span class="line"><span class="sh4">`componentListsUse` (`CostCountB`) states the last two uses for every run; the table passes need</span></span>
+<span class="line"><span class="sh4">only the members of the lists of children (`ForestOf`). All graphs. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> fixedOrder</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj],</span></span>
+<span class="line"><span class="sh3">    (∀ S : Finset V, (sortSet S).Pairwise (· ≤ ·) ∧ (sortSet S).Nodup ∧</span></span>
+<span class="line"><span class="sh3">      (sortSet S).toFinset = S) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (S : Finset V) (x r : V) (v : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G unionBody [encL (sortSet S), Val.vtx x, Val.vtx r] v k →</span></span>
+<span class="line"><span class="sh3">        v = encL (sortSet (unionIn G S x r))) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (J : Finset V) (v : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G famBody [encL (sortSet J)] v k →</span></span>
+<span class="line"><span class="sh3">        ∃ F : List (List V), v = encLL F ∧ (∀ l, l ∈ F → l = sortSet l.toFinset) ∧</span></span>
+<span class="line"><span class="sh3">          ∀ X : Finset V, X ∈ cliqueFamily G J ↔ ∃ l, l ∈ F ∧ l.toFinset = X) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (J : Finset V) (Bl : List V) (v : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G sepSearchBody [encL (sortSet J), encL Bl] v k →</span></span>
+<span class="line"><span class="sh3">        v = encO ((search G J Bl.toFinset).map sortSet)) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (R : Finset V) (v : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G compsBody [encL (sortSet R), encL (sortSet R)] v k →</span></span>
+<span class="line"><span class="sh3">        ∃ comps : List (List V), v = encLL comps ∧ (∀ C, C ∈ comps → C.Nodup) ∧</span></span>
+<span class="line"><span class="sh3">          ∀ Q : Finset V, Piece G R Q ↔ ∃ C, C ∈ comps ∧ C.toFinset = Q) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (q : ℕ) (Jl Bl Zl : List V), Jl.Nodup → ∃ (b : Bool) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G passesBody [encL Jl, encL Bl, encL Zl, encU (List.replicate (q + </span><span class="sh5">1</span><span class="sh3">) ())]</span></span>
+<span class="line"><span class="sh3">        (Val.bool b) k ∧</span></span>
+<span class="line"><span class="sh3">      (b = </span><span class="sh5">true</span><span class="sh3"> ↔ ∀ R : Finset V, Piece G (Jl.toFinset \ Zl.toFinset) R →</span></span>
+<span class="line"><span class="sh3">        alpha G (Bl.toFinset ∩ R) ≤ q) ∧</span></span>
+<span class="line"><span class="sh3">      k ≤ Jl.length * (</span><span class="sh5">5</span><span class="sh3"> * Zl.length + </span><span class="sh5">9</span><span class="sh3">) + Jl.length * (</span><span class="sh5">13</span><span class="sh3"> * Jl.length + </span><span class="sh5">29</span><span class="sh3">) +</span></span>
+<span class="line"><span class="sh5">        2</span><span class="sh3"> * Jl.length * (</span><span class="sh5">5</span><span class="sh3"> * Bl.length + </span><span class="sh5">19</span><span class="sh3">) +</span></span>
+<span class="line"><span class="sh3">        (</span><span class="sh5">5</span><span class="sh3"> * (q + </span><span class="sh5">1</span><span class="sh3">) + </span><span class="sh5">16</span><span class="sh3">) * (</span><span class="sh5">2</span><span class="sh3"> * Jl.length) ^ (q + </span><span class="sh5">1</span><span class="sh3">) + </span><span class="sh5">12</span><span class="sh3">)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostStatements.lean#L623-L665">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m135">Passage 135</a>, page 18 (paper.tex, lines 1724–1726)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

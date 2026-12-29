@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatementB.initAndChoices · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatementB.initAndChoices</code></h1>
+<p class="facts">Module <code>Statements.CostTabProps</code></p>
+<p>paper.tex 1908: three bounds behind the paper&#x27;s <code>O(n^2 (n+1)^L)</code> total for initializing the
+entries and comparing the available choices: for the roots, for one entry, and for the number of
+entries times the cost of one entry. The subtotal of one run of the table program is not stated
+separately; <code>CostStatement.tablePasses</code> bounds the whole run, this work included. (a) The
+families of the roots are set up in at most <code>c (n+1)</code>
+steps (function 216). (b) At one entry with <code>|A| ≤ n</code> and <code>|K| ≤ n</code>, if the exclusion sum <code>r0</code>
+over the children (function 217) has score at most <code>n</code> and, when <code>v ∉ K</code>, the inclusion sum <code>r1</code>
+has <code>1 + r1.1 ≤ n</code>, then function 218 takes, beyond these sums (counted with the searches), at
+most <code>c (n+1)</code> steps. It returns <code>r0</code> if <code>v ∈ K</code>; otherwise it compares <code>r0.1</code> with <code>1 + r1.1</code>
+and returns the larger score with the flag of the choice attaining it, where the inclusion flag
+is <code>false</code> if <code>v ∈ A</code> and the two flags are combined by disjunction on a tie. (c) If <code>α(B_v) ≤ L</code> for
+every <code>v ∈ U</code> and <code>n ≥ 1</code>, then <code>c (n+1)</code> times the number of entries <code>Σ_v |P_v|</code> is at most
+<code>2 c n^2 (n+1)^L</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1908: three bounds behind the paper's `O(n^2 (n+1)^L)` total for initializing the</span></span>
+<span class="line"><span class="sh4">entries and comparing the available choices: for the roots, for one entry, and for the number of</span></span>
+<span class="line"><span class="sh4">entries times the cost of one entry. The subtotal of one run of the table program is not stated</span></span>
+<span class="line"><span class="sh4">separately; `CostStatement.tablePasses` bounds the whole run, this work included. (a) The</span></span>
+<span class="line"><span class="sh4">families of the roots are set up in at most `c (n+1)`</span></span>
+<span class="line"><span class="sh4">steps (function 216). (b) At one entry with `|A| ≤ n` and `|K| ≤ n`, if the exclusion sum `r0`</span></span>
+<span class="line"><span class="sh4">over the children (function 217) has score at most `n` and, when `v ∉ K`, the inclusion sum `r1`</span></span>
+<span class="line"><span class="sh4">has `1 + r1.1 ≤ n`, then function 218 takes, beyond these sums (counted with the searches), at</span></span>
+<span class="line"><span class="sh4">most `c (n+1)` steps. It returns `r0` if `v ∈ K`; otherwise it compares `r0.1` with `1 + r1.1`</span></span>
+<span class="line"><span class="sh4">and returns the larger score with the flag of the choice attaining it, where the inclusion flag</span></span>
+<span class="line"><span class="sh4">is `false` if `v ∈ A` and the two flags are combined by disjunction on a tie. (c) If `α(B_v) ≤ L` for</span></span>
+<span class="line"><span class="sh4">every `v ∈ U` and `n ≥ 1`, then `c (n+1)` times the number of entries `Σ_v |P_v|` is at most</span></span>
+<span class="line"><span class="sh4">`2 c n^2 (n+1)^L`. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> initAndChoices</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∃ c : ℕ, ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj],</span></span>
+<span class="line"><span class="sh3">    (∀ rs : List V, rs.length ≤ Fintype.card V → ∃ k,</span></span>
+<span class="line"><span class="sh3">      Eval (Fintype.card V) (oracleOf G) prog (argsEnv [encL rs]) initBody</span></span>
+<span class="line"><span class="sh3">        (encKT (initL rs)) k ∧ k ≤ c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">)) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (F : List (V × List V × List V)) (VT : List (V × List (Row V))) (A K kids : List V)</span></span>
+<span class="line"><span class="sh3">      (v : V) (r0 r1 : ℕ × Bool) (k0 k1 : ℕ),</span></span>
+<span class="line"><span class="sh3">      A.length ≤ Fintype.card V → K.length ≤ Fintype.card V →</span></span>
+<span class="line"><span class="sh3">      Eval (Fintype.card V) (oracleOf G) prog</span></span>
+<span class="line"><span class="sh3">        (argsEnv [encF F, encVT VT, Val.vtx v, encL K, Val.bool </span><span class="sh5">false</span><span class="sh3">, encL kids])</span></span>
+<span class="line"><span class="sh3">        sumKidsBody (encEnt r0) k0 →</span></span>
+<span class="line"><span class="sh3">      r0.</span><span class="sh5">1</span><span class="sh3"> ≤ Fintype.card V →</span></span>
+<span class="line"><span class="sh3">      (v ∉ K → Eval (Fintype.card V) (oracleOf G) prog</span></span>
+<span class="line"><span class="sh3">        (argsEnv [encF F, encVT VT, Val.vtx v, encL K, Val.bool </span><span class="sh5">true</span><span class="sh3">, encL kids])</span></span>
+<span class="line"><span class="sh3">        sumKidsBody (encEnt r1) k1 ∧ </span><span class="sh5">1</span><span class="sh3"> + r1.</span><span class="sh5">1</span><span class="sh3"> ≤ Fintype.card V) →</span></span>
+<span class="line"><span class="sh3">      ∃ k, Eval (Fintype.card V) (oracleOf G) prog</span></span>
+<span class="line"><span class="sh3">          (argsEnv [encF F, encVT VT, encL A, Val.vtx v, encL K, encL kids]) entryBody</span></span>
+<span class="line"><span class="sh3">          (encEnt (</span><span class="sh1">if</span><span class="sh3"> v ∈ K </span><span class="sh1">then</span><span class="sh3"> r0</span></span>
+<span class="line"><span class="sh1">            else</span><span class="sh3"> contL r0.</span><span class="sh5">1</span><span class="sh3"> r0.</span><span class="sh5">2</span><span class="sh3"> (</span><span class="sh5">1</span><span class="sh3"> + r1.</span><span class="sh5">1</span><span class="sh3">) (</span><span class="sh1">if</span><span class="sh3"> v ∈ A </span><span class="sh1">then</span><span class="sh5"> false</span><span class="sh1"> else</span><span class="sh3"> r1.</span><span class="sh5">2</span><span class="sh3">))) k ∧</span></span>
+<span class="line"><span class="sh3">        k ≤ k0 + k1 + c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">)) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (U : Finset V) (ord : List V),</span></span>
+<span class="line"><span class="sh3">      (∀ v, v ∈ U → alpha G (boundarySet G U ord v) ≤ paperL) → </span><span class="sh5">1</span><span class="sh3"> ≤ Fintype.card V →</span></span>
+<span class="line"><span class="sh3">      (∑ v ∈ U, (forbiddenFamily G U ord v).card) * (c * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">)) ≤</span></span>
+<span class="line"><span class="sh5">        2</span><span class="sh3"> * c * Fintype.card V ^ </span><span class="sh5">2</span><span class="sh3"> * (Fintype.card V + </span><span class="sh5">1</span><span class="sh3">) ^ paperL)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostTabProps.lean#L135-L171">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m193">Passage 193</a>, page 19 (paper.tex, lines 1907–1909)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

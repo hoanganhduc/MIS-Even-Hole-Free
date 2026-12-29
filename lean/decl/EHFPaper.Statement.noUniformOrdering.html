@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.noUniformOrdering · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.noUniformOrdering</code></h1>
+<p class="facts">Module <code>Statements.PaperIntroFactsB</code></p>
+<p>paper.tex 361 with 315-335 and Remark 3.2: if even-hole-free graphs have unbounded
+tree-independence number (for every <code>b</code> some finite even-hole-free graph has no tree
+decomposition whose bags all have independence number at most <code>b</code>), then there is no <code>b</code> such
+that every finite even-hole-free graph has an ordering of all its vertices with prefix bound
+<code>b</code>. The premise is the cited result (layered wheels, paper.tex 332-334, with the cited
+treewidth lemma); it is assumed here, not proved. The quantified labelling <code>LinearOrder V</code>
+plays no role: <code>IsOrdering</code> and <code>PrefixBound</code> do not depend on it.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 361 with 315-335 and Remark 3.2: if even-hole-free graphs have unbounded</span></span>
+<span class="line"><span class="sh4">tree-independence number (for every `b` some finite even-hole-free graph has no tree</span></span>
+<span class="line"><span class="sh4">decomposition whose bags all have independence number at most `b`), then there is no `b` such</span></span>
+<span class="line"><span class="sh4">that every finite even-hole-free graph has an ordering of all its vertices with prefix bound</span></span>
+<span class="line"><span class="sh4">`b`. The premise is the cited result (layered wheels, paper.tex 332-334, with the cited</span></span>
+<span class="line"><span class="sh4">treewidth lemma); it is assumed here, not proved. The quantified labelling `LinearOrder V`</span></span>
+<span class="line"><span class="sh4">plays no role: `IsOrdering` and `PrefixBound` do not depend on it. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> noUniformOrdering</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  (∀ b : ℕ, ∃ (V : </span><span class="sh1">Type</span><span class="sh3">) (_ : Fintype V) (G : SimpleGraph V)</span></span>
+<span class="line"><span class="sh3">      (_ : DecidableRel G.Adj), EvenHoleFree G ∧ ¬ HasBagBound G Finset.univ b) →</span></span>
+<span class="line"><span class="sh3">    ¬ ∃ b : ℕ, ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V)</span></span>
+<span class="line"><span class="sh3">      [DecidableRel G.Adj], EvenHoleFree G →</span></span>
+<span class="line"><span class="sh3">        ∃ ord : List V, IsOrdering Finset.univ ord ∧ PrefixBound G Finset.univ ord b</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperIntroFactsB.lean#L38-L50">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m27">Passage 27</a>, page 2 (paper.tex, lines 360–362)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

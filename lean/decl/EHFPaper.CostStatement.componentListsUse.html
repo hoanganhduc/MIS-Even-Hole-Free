@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.componentListsUse · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.componentListsUse</code></h1>
+<p class="facts">Module <code>Statements.CostCountB</code></p>
+<p>paper.tex 1725 with 975, 984, 1005-1007 and 1836: the uses of the component lists of function
+21. paper.tex 1725 lists every set in the fixed order, but function 21 lists each component in
+the reverse of the order in which its search scans the vertices, its start vertex last (for a
+single edge on the input list <code>[u, w]</code> it returns <code>[[w, u]]</code>). For every run: (1) given a list
+<code>rem</code> without repetition as both clock and input, function 21 returns the components of the
+graph induced by <code>rem</code>, each list without a repeated vertex and ending with its first vertex in
+<code>rem</code>; (2) applied to the output of function 21 on <code>sortSet R</code> (as clock and input), function
+303 returns the components of <code>R</code> in least-label order, each in the fixed order (ordering
+procedure, paper.tex 975 and 984); (3) if <code>ord</code> lists <code>U</code> without repetition and <code>v :: rest</code> is a
+suffix of <code>ord</code>, function 202 on <code>sortSet U</code> and <code>v :: rest</code> returns <code>v</code>, <code>D_v</code> in the fixed
+order and the children of <code>v</code> once each (in some order) within <code>75 (|U|+1)^2</code> steps; (4) if
+<code>ord</code> lists <code>U</code> without repetition, function 204 on <code>ord</code> returns the roots once each (in some
+order) within <code>41 (|U|+1)^2</code> steps (forest). The test of
+Eq. (3) is covered by <code>fixedOrder</code>. All graphs.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1725 with 975, 984, 1005-1007 and 1836: the uses of the component lists of function</span></span>
+<span class="line"><span class="sh4">21. paper.tex 1725 lists every set in the fixed order, but function 21 lists each component in</span></span>
+<span class="line"><span class="sh4">the reverse of the order in which its search scans the vertices, its start vertex last (for a</span></span>
+<span class="line"><span class="sh4">single edge on the input list `[u, w]` it returns `[[w, u]]`). For every run: (1) given a list</span></span>
+<span class="line"><span class="sh4">`rem` without repetition as both clock and input, function 21 returns the components of the</span></span>
+<span class="line"><span class="sh4">graph induced by `rem`, each list without a repeated vertex and ending with its first vertex in</span></span>
+<span class="line"><span class="sh4">`rem`; (2) applied to the output of function 21 on `sortSet R` (as clock and input), function</span></span>
+<span class="line"><span class="sh4">303 returns the components of `R` in least-label order, each in the fixed order (ordering</span></span>
+<span class="line"><span class="sh4">procedure, paper.tex 975 and 984); (3) if `ord` lists `U` without repetition and `v :: rest` is a</span></span>
+<span class="line"><span class="sh4">suffix of `ord`, function 202 on `sortSet U` and `v :: rest` returns `v`, `D_v` in the fixed</span></span>
+<span class="line"><span class="sh4">order and the children of `v` once each (in some order) within `75 (|U|+1)^2` steps; (4) if</span></span>
+<span class="line"><span class="sh4">`ord` lists `U` without repetition, function 204 on `ord` returns the roots once each (in some</span></span>
+<span class="line"><span class="sh4">order) within `41 (|U|+1)^2` steps (forest). The test of</span></span>
+<span class="line"><span class="sh4">Eq. (3) is covered by `fixedOrder`. All graphs. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> componentListsUse</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj],</span></span>
+<span class="line"><span class="sh3">    (∀ (rem : List V) (w : Val V (Fintype.card V)) (k : ℕ), rem.Nodup →</span></span>
+<span class="line"><span class="sh3">      Run G compsBody [encL rem, encL rem] w k →</span></span>
+<span class="line"><span class="sh3">      ∃ comps : List (List V), w = encLL comps ∧</span></span>
+<span class="line"><span class="sh3">        (∀ Q : Finset V, Piece G rem.toFinset Q ↔ ∃ C, C ∈ comps ∧ C.toFinset = Q) ∧</span></span>
+<span class="line"><span class="sh3">        ∀ C, C ∈ comps → C.Nodup ∧</span></span>
+<span class="line"><span class="sh3">          ∃ (pre : List V) (u : V), C = pre ++ [u] ∧ ∀ y, y ∈ C → y ∈ laterSet rem u) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (R : Finset V) (w w' : Val V (Fintype.card V)) (k1 k2 : ℕ),</span></span>
+<span class="line"><span class="sh3">      Run G compsBody [encL (sortSet R), encL (sortSet R)] w k1 →</span></span>
+<span class="line"><span class="sh3">      Run G sortEachBody [encL (sortSet R), w] w' k2 →</span></span>
+<span class="line"><span class="sh3">        w' = encLL ((scanPieces G R).map sortSet)) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (U : Finset V) (ord pre rest : List V) (v : V) (w : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      ord.Nodup → ord.toFinset = U → ord = pre ++ v :: rest →</span></span>
+<span class="line"><span class="sh3">      Run G nodeBody [encL (sortSet U), encL (v :: rest)] w k →</span></span>
+<span class="line"><span class="sh3">      ∃ kids : List V, w = encNode (v, sortSet (subtreeSet G ord v), kids) ∧ kids.Nodup ∧</span></span>
+<span class="line"><span class="sh3">        (∀ u, u ∈ kids ↔ u ∈ children G ord v) ∧ k ≤ </span><span class="sh5">75</span><span class="sh3"> * (U.card + </span><span class="sh5">1</span><span class="sh3">) ^ </span><span class="sh5">2</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">    (∀ (U : Finset V) (ord : List V) (w : Val V (Fintype.card V)) (k : ℕ),</span></span>
+<span class="line"><span class="sh3">      ord.Nodup → ord.toFinset = U → Run G rootsBody [encL ord] w k →</span></span>
+<span class="line"><span class="sh3">      ∃ rs : List V, w = encL rs ∧ rs.Nodup ∧ (∀ u, u ∈ rs ↔ u ∈ roots G U ord) ∧</span></span>
+<span class="line"><span class="sh3">        k ≤ </span><span class="sh5">41</span><span class="sh3"> * (U.card + </span><span class="sh5">1</span><span class="sh3">) ^ </span><span class="sh5">2</span><span class="sh3">)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostCountB.lean#L1331-L1365">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m134">Passage 134</a>, page 18 (paper.tex, lines 1723–1727)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

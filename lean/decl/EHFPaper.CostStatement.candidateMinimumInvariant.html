@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.CostStatement.candidateMinimumInvariant · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.CostStatement.candidateMinimumInvariant</code></h1>
+<p class="facts">Module <code>Statements.CostCountB</code></p>
+<p>paper.tex 1819-1820: in every run of function 35 on <code>J</code> (fixed order) and <code>Bl</code>, with the
+choices <code>s_i</code> of <code>candChoices</code> in enumeration order and <code>bs_i</code> the best union before <code>s_i</code>, the
+counted events with data are, for each <code>i</code>, the call of function 34 on <code>s_i</code> and <code>bs_i</code>, then a
+comparison of the union of <code>s_i</code> with <code>m</code> exactly when it passes and <code>bs_i = some m</code>; <code>bs_i</code> is
+the least earlier passing union (none if there is none); the result is the last <code>bs</code>; there are
+<code>p - 1</code> comparisons for <code>p ≥ 1</code> passing choices (0 if <code>p = 0</code>); passing is Eq. (3). A
+candidate is a choice of members of <code>C(J)</code>, so equal unions of different choices count
+separately. All graphs.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 1819-1820: in every run of function 35 on `J` (fixed order) and `Bl`, with the</span></span>
+<span class="line"><span class="sh4">choices `s_i` of `candChoices` in enumeration order and `bs_i` the best union before `s_i`, the</span></span>
+<span class="line"><span class="sh4">counted events with data are, for each `i`, the call of function 34 on `s_i` and `bs_i`, then a</span></span>
+<span class="line"><span class="sh4">comparison of the union of `s_i` with `m` exactly when it passes and `bs_i = some m`; `bs_i` is</span></span>
+<span class="line"><span class="sh4">the least earlier passing union (none if there is none); the result is the last `bs`; there are</span></span>
+<span class="line"><span class="sh4">`p - 1` comparisons for `p ≥ 1` passing choices (0 if `p = 0`); passing is Eq. (3). A</span></span>
+<span class="line"><span class="sh4">candidate is a choice of members of `C(J)`, so equal unions of different choices count</span></span>
+<span class="line"><span class="sh4">separately. All graphs. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> candidateMinimumInvariant</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (J : Finset V) (Bl : List V) (v : Val V (Fintype.card V)) (k : ℕ) (tr : List Ev),</span></span>
+<span class="line"><span class="sh3">    RunT G </span><span class="sh5">35</span><span class="sh3"> [encL (sortSet J), encL Bl] v k tr →</span></span>
+<span class="line"><span class="sh3">    ∃ (T : List (EvD V (Fintype.card V))) (bs : List (Option (List V))),</span></span>
+<span class="line"><span class="sh3">      RunD G </span><span class="sh5">35</span><span class="sh3"> [encL (sortSet J), encL Bl] v k T ∧ T.map EvD.erase = tr ∧</span></span>
+<span class="line"><span class="sh3">      bs.length = (candChoices G J).length + </span><span class="sh5">1</span><span class="sh3"> ∧</span></span>
+<span class="line"><span class="sh3">      T.filter (</span><span class="sh1">fun</span><span class="sh3"> e => isCand e.erase) = ((candChoices G J).zip bs).flatMap (</span><span class="sh1">fun</span><span class="sh3"> sb =></span></span>
+<span class="line"><span class="sh3">        candEvs (oracleOf G) (sortSet J) Bl (List.replicate (paperK + </span><span class="sh5">1</span><span class="sh3">) ()) sb.</span><span class="sh5">1</span><span class="sh3"> sb.</span><span class="sh5">2</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">      (∀ i, i ≤ (candChoices G J).length →</span></span>
+<span class="line"><span class="sh3">        (bs.getD i none = none ↔ ∀ s, s ∈ (candChoices G J).take i → candPass G J Bl s = </span><span class="sh5">false</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">        ∀ m, bs.getD i none = some m →</span></span>
+<span class="line"><span class="sh3">          (∃ s, s ∈ (candChoices G J).take i ∧ candUnion G J s = m ∧ candPass G J Bl s = </span><span class="sh5">true</span><span class="sh3">) ∧</span></span>
+<span class="line"><span class="sh3">          ∀ s, s ∈ (candChoices G J).take i → candPass G J Bl s = </span><span class="sh5">true</span><span class="sh3"> →</span></span>
+<span class="line"><span class="sh3">            ¬ List.Lex (· &#x3C; ·) (candUnion G J s) m) ∧</span></span>
+<span class="line"><span class="sh3">      v = encO (bs.getD (candChoices G J).length none) ∧</span></span>
+<span class="line"><span class="sh3">      cnt (Ev.call </span><span class="sh5">34</span><span class="sh5"> 31</span><span class="sh3">) tr = ((candChoices G J).filter (candPass G J Bl)).length - </span><span class="sh5">1</span><span class="sh3"> ∧</span></span>
+<span class="line"><span class="sh3">      ∀ s, s ∈ candChoices G J →</span></span>
+<span class="line"><span class="sh3">        (candPass G J Bl s = </span><span class="sh5">true</span><span class="sh3"> ↔</span></span>
+<span class="line"><span class="sh3">          IsBalancedSeparator G J Bl.toFinset (candUnion G J s).toFinset)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/CostCountB.lean#L1290-L1317">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m164">Passage 164</a>, page 18 (paper.tex, lines 1816–1823)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

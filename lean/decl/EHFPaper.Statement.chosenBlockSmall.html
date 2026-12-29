@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EHFPaper.Statement.chosenBlockSmall · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>EHFPaper.Statement.chosenBlockSmall</code></h1>
+<p class="facts">Module <code>Statements.PaperStatements</code></p>
+<p>paper.tex 970: if <code>H[D ∪ N_H(D)]</code> has no induced four-cycle and the search chooses the new
+set <code>T</code> in a nonempty set <code>D ⊆ U</code>, then <code>T</code> is a nonempty subset of <code>D</code> and <code>α_H(T) ≤ K</code>. The
+first hypothesis is the standing assumption of the construction of <code>𝒞</code> (paper.tex 925); without
+it the bound fails: if <code>D</code> is one side, of size <code>K+1</code>, of a complete bipartite graph whose other
+side <code>N_H(D)</code> has size <code>2K+1</code> and smaller labels, rule (2) adds sets containing all of <code>D</code>, every
+union passing the search contains <code>D</code>, and so <code>T = D</code> and <code>α_H(T) = K+1</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh4">/-- paper.tex 970: if `H[D ∪ N_H(D)]` has no induced four-cycle and the search chooses the new</span></span>
+<span class="line"><span class="sh4">set `T` in a nonempty set `D ⊆ U`, then `T` is a nonempty subset of `D` and `α_H(T) ≤ K`. The</span></span>
+<span class="line"><span class="sh4">first hypothesis is the standing assumption of the construction of `𝒞` (paper.tex 925); without</span></span>
+<span class="line"><span class="sh4">it the bound fails: if `D` is one side, of size `K+1`, of a complete bipartite graph whose other</span></span>
+<span class="line"><span class="sh4">side `N_H(D)` has size `2K+1` and smaller labels, rule (2) adds sets containing all of `D`, every</span></span>
+<span class="line"><span class="sh4">union passing the search contains `D`, and so `T = D` and `α_H(T) = K+1`. -/</span></span>
+<span class="line"><span class="sh1">def</span><span class="sh2"> chosenBlockSmall</span><span class="sh3"> : </span><span class="sh1">Prop</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">  ∀ {V : </span><span class="sh1">Type</span><span class="sh3">} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]</span></span>
+<span class="line"><span class="sh3">    (U D T : Finset V), D ⊆ U → D.Nonempty → NoInducedFourCycle G (D ∪ rim G U D) →</span></span>
+<span class="line"><span class="sh3">      chooseBlock G U D = some T → T ⊆ D ∧ T.Nonempty ∧ alpha G T ≤ paperK</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/blob/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3/Statements/PaperStatements.lean#L347-L356">This declaration on GitHub at 54fdef6a58f8</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Site build: module inventory passed, source scan passed, correspondence passed</li><li>Verify run 52478483405, commit 54fdef6a58f8</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m80">Passage 80</a>, page 9 (paper.tex, lines 969–971)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/MIS-Even-Hole-Free/tree/54fdef6a58f87dfcce8884e8f42a33b8ce1ef5d3">https://github.com/hoanganhduc/MIS-Even-Hole-Free at 54fdef6a58f8</a>. Built 2026-12-29 08:47 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

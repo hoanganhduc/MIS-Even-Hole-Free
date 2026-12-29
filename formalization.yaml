@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time"
+  description: >-
+    Lean formalization of a polynomial-time algorithm for Maximum Independent Set
+    on even-hole-free graphs. An independent set consists of pairwise nonadjacent
+    vertices. The algorithm finds one of maximum size.
+    An even-hole-free graph has no induced cycle of even length at least four.
+    The main theorem gives one Turing machine that finds a maximum independent set
+    of every even-hole-free graph in time polynomial in the input length.
+    Lean also proves the explicit running-time bound of Section 5 for a separate
+    program that counts graph operations.
+  authors: ["Duc A. Hoang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time"
+    authors: ["Duc A. Hoang"]
+    id: "arXiv:2612.42143"
+    type: "article"
+    location: "paper/paper.tex, version 1 on arXiv, and paper/paper.pdf, compiled from it"
+    relationship: "formalizes"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Even-hole-free graphs still have bisimplicial vertices"
+    authors: ["Maria Chudnovsky", "Paul Seymour"]
+    id: "doi:10.1016/j.jctb.2023.02.009"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The observation that an even-hole-free graph contains no theta, no near-prism and no even
+      wheel, used in the proof of Lemma 4.3 of the paper. Stated and proved in Lean as
+      Cited.chudnovskySeymour.
+  - title: "Induced subgraphs and tree decompositions I. Even-hole-free graphs of bounded degree"
+    authors: ["Tara Abrishami", "Maria Chudnovsky", "Kristina Vušković"]
+    id: "doi:10.1016/j.jctb.2022.05.009"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The proof of Lemma 4.4 uses the proper wheel theorem for even-hole-free graphs
+      in the form stated by Chudnovsky et al. (doi:10.1090/tran/9807). Cited.properWheel
+      gives this case. Cited.properWheelOnClass asks for a class containing every
+      even-hole-free graph. Its proof chooses the class of even-hole-free graphs itself.
+      The project does not formalize the theorem for the larger class in the source.
+  - title: "Submodular functions and perfect graphs"
+    authors: ["Tara Abrishami", "Maria Chudnovsky", "Cemil Dibek", "Kristina Vušković"]
+    id: "doi:10.1287/moor.2021.0302"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The connector lemma for three pairwise nonadjacent vertices, Lemma 6.3 of the paper, which
+      cites it from this article and from doi:10.1016/j.jctb.2023.10.005. Stated and proved in
+      Lean as Cited.connector.
+  - title: "Induced subgraphs and tree decompositions II. Toward walls and their line graphs in graphs of bounded degree"
+    authors: ["Tara Abrishami", "Maria Chudnovsky", "Cemil Dibek", "Sepehr Hajebi", "Paweł Rzążewski", "Sophie Spirkl", "Kristina Vušković"]
+    id: "doi:10.1016/j.jctb.2023.10.005"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The connector lemma for three pairwise nonadjacent vertices, Lemma 6.3 of the paper, which
+      cites it from this article and from doi:10.1287/moor.2021.0302. Stated and proved in Lean
+      as Cited.connector.
+  - title: "A bound on the chromatic number of graphs without certain induced subgraphs"
+    authors: ["Stanley Wagon"]
+    id: "doi:10.1016/0095-8956(80)90093-3"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The theorem that the vertex set of a graph with no induced pair of disjoint edges and no
+      clique of size t+1 is the union of at most t(t+1)/2 independent sets, used in the proof of
+      Lemma 4.7 of the paper. Stated and proved in Lean as Cited.wagon.
+  - title: "On diameters and radii of bridged graphs"
+    authors: ["Martin Farber"]
+    id: "doi:10.1016/0012-365X(89)90268-9"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The bound, quadratic in the number of vertices, on the number of maximal cliques of a graph
+      with no induced four-cycle. Stated and proved in Lean as Cited.farber.
+  - title: "Maxima for graphs and a new proof of a theorem of Turán"
+    authors: ["T. S. Motzkin", "E. G. Straus"]
+    id: "doi:10.4153/CJM-1965-053-6"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      A corollary of their theorem, in the form the paper quotes: for nonnegative reals with sum
+      one on the vertices of a nonempty graph, the sum of their squares plus twice the sum of the
+      products over the edges is at least one over the independence number. Stated and proved in
+      Lean as Cited.motzkinStraus.
+  - title: "Graph Theory"
+    authors: ["Reinhard Diestel"]
+    id: "doi:10.1007/978-3-662-70107-2"
+    type: "book"
+    relationship: "adapts"
+    note: >-
+      Sixth edition. The standard properties of tree decompositions in Lemma 2.1 of the paper,
+      pasting along a clique, a tree decomposition of every nonempty graph whose bags induce atoms
+      and whose adhesions are cliques, and a tree decomposition of every chordal graph into
+      cliques. Stated and proved in Lean as Statement.tdFacts, with its parts Statement.tdFactsA,
+      Statement.tdFactsB and Statement.tdFactsC, and as Cited.cliquePasting,
+      Cited.atomDecomposition and Cited.chordalCliqueTree.
+  - title: "Decomposition by clique separators"
+    authors: ["Robert E. Tarjan"]
+    id: "doi:10.1016/0012-365X(85)90051-2"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      The decomposition by clique cutsets, by which every nonempty graph is built from atoms by
+      pasting along cliques. Stated and proved in Lean as Cited.pastedFromAtoms.
+
+classification:
+  arxiv: ["cs.DS", "cs.DM", "math.CO"]
+  msc2020: ["05C69", "05C85", "68R10", "68Q25"]
+
+status:
+  scope: >-
+    Lean covers all 42 numbered statements. CORRESPONDENCE.md lists 262 propositions,
+    including individual parts of results and claims outside numbered statements.
+    The comparator checks Theorem 1.1 without external premises. Only that theorem
+    appears in main_results. The axiom audit also covers the explicit time bound
+    for nonempty graphs and the conjunction of all 262 propositions.
+    The remark in Section 1.3 about orderings is proved conditionally on the published
+    result that even-hole-free graphs have unbounded tree-independence number.
+    Neither Theorem 1.1 nor the explicit bound uses this hypothesis.
+    The sorry counts exclude Challenge.lean, which gives the comparator the statement
+    of Theorem 1.1 with a placeholder in place of its proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MainResults.theorem_1_1"
+      file: "MainResults.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+    - method: "agent"
+      models: ["claude-fable-5-2", "claude-opus-5-5"]
+      framework: "Claude Code"
+  notes: "The Lean formalization was written mainly with OpenAI Codex, using the models gpt-6.2-astra and gpt-6.3-astra, and with Claude Code, using the models claude-fable-5-2 and claude-opus-5-5."
+
+fidelity:
+  divergences: >-
+    The Turing machine works on an adjacency-matrix encoding. Its polynomial bound
+    has no specified degree. The bound of degree 60449 applies to a separate program.
+    CORRESPONDENCE.md explains how that program's evaluation steps relate to graph
+    operations. No theorem identifies the two implementations.
+    The remark in Section 1.3 about a uniform ordering bound is conditional. The bounds
+    for initialization and comparison of choices are given separately. Four passages
+    admit more than one reading. The program can list components, children and roots in search order
+    and uses different searches for the union U(x,r) and the balance test.
+    README.md, Section 4, and CORRESPONDENCE.md record the representation choices.
+
+review:
+  status: "agent-reviewed"
+
+alignment:
+  entrypoint: "MainResults.lean"
+  index: "CORRESPONDENCE.md"

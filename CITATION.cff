@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it together with the paper."
+type: software
+title: "Lean formalization of Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time"
+authors:
+  - given-names: "Duc A."
+    family-names: "Hoang"
+repository-code: "https://github.com/hoanganhduc/MIS-Even-Hole-Free"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time"
+  authors:
+    - given-names: "Duc A."
+      family-names: "Hoang"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.42143"
